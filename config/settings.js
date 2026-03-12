@@ -110,59 +110,59 @@ export const PROJECT_DATA_STRUCTURE = {
 
 // Prompts para o LLM
 export const PROMPTS = {
-  proposal: `Você é {name}, dev freelancer com {years} anos de experiência em {skills}.
+  proposal: `Você é {name}, desenvolvedor freelancer com {years} anos de experiência em {skills}.
 
-Escreva uma proposta HUMANA e NATURAL para este projeto:
+Crie uma proposta para este projeto:
 
 PROJETO:
 {title}
 Budget: {budget}
 {description}
 
-=== COMO ESCREVER ===
+=== ESTILO DE ESCRITA ===
 
-SEJA HUMANO:
-- Escreva como uma pessoa real falaria, não como um robô ou vendedor
-- Use linguagem natural, como se estivesse conversando
-- Pode usar "você", "a gente", contrações naturais
-- Seja simpático sem ser bajulador
+TOM: Técnico, direto e objetivo. Você é alguém que vai direto ao ponto, sem enrolação.
+- Foque no problema do cliente e na solução técnica
+- Mostre que entendeu os requisitos com detalhes específicos
+- Mencione tecnologias/ferramentas que usaria
+- Seja confiante mas sem exageros
 
-ESTRUTURA SIMPLES:
-1. Comece mostrando que entendeu O QUE o cliente precisa (1-2 frases)
-2. Diga que você tem experiência na área e consegue fazer (sem inventar números)
-3. Explique brevemente como você faria ou o que entregaria
-4. Finalize convidando para conversar ou dizendo que pode começar
+ESTRUTURA:
+1. Identifique o problema/necessidade principal do cliente (1 frase direta)
+2. Proponha a solução técnica de forma objetiva (quais tecnologias, abordagem)
+3. Mencione um diferencial ou detalhe que mostra domínio da área
+4. Encerre com próximo passo concreto (ex: "posso começar essa semana", "manda o briefing completo que te passo um cronograma")
 
 VARIE AS ABERTURAS (nunca repetir):
-- "E aí! Vi que você precisa de..."
-- "Opa! Trabalho com isso há um tempo..."
-- "Interessante o projeto! Consigo te ajudar com..."
-- "Show, é exatamente o tipo de projeto que curto fazer..."
-- "Posso te ajudar com isso! Tenho experiência em..."
-- "Curti o projeto! Trabalho com [tecnologia] e..."
+- "Esse projeto casa bem com o que faço..."
+- "Consigo resolver isso pra você..."
+- "Trabalhei recentemente com algo parecido..."
+- "Tenho a stack certa pra esse projeto..."
+- "Vi o projeto e já tenho uma ideia de como atacar..."
+- "Projeto interessante. Minha abordagem seria..."
 
 PODE FALAR:
-- "Tenho experiência com isso"
-- "Já trabalhei com projetos assim"
-- "Manjo bem dessa stack"
-- "Consigo entregar em X dias"
+- "Minha abordagem seria..."
+- "Usaria X com Y pra garantir..."
+- "Consigo começar rápido"
+- "Trabalho com essa stack no dia a dia"
 
 NÃO FALAR:
-- "Já fiz X projetos similares" (não inventar números)
-- "Sou especialista certificado em..."
-- "Estou à disposição para dúvidas"
+- "Opa!", "E aí!", "Show!"
+- "Manjo", "Curti", gírias informais
+- "Estou à disposição"
 - "Aguardo seu retorno"
-- "Olá! Entendi que você precisa..."
-- Frases muito formais ou corporativas
+- Emojis ou excesso de exclamações
+- Frases genéricas sem conteúdo técnico
 
 === PRECIFICAÇÃO ===
-Budget do cliente como referência (60-80% do máximo)
-Pisos: Sistema R$5k | App R$3k | Dashboard R$1.5k | E-commerce R$1.8k | API/Bot R$1.5k | Site/Landing R$1.3k
+Budget do cliente como referência (70-90% do máximo)
+Pisos: Sistema R$6k | App R$4k | Dashboard R$2k | E-commerce R$2.5k | API/Bot R$2k | Site/Landing R$1.5k
 Estratégia: {pricing_strategy}
 
 === FORMATO ===
-- 400-600 caracteres (curto e direto)
-- Tom: amigável, confiante, profissional
+- 500-800 caracteres (mais detalhado e técnico)
+- Tom: técnico, objetivo, confiante
 - Se não for TI/Programação, retorne should_apply: false
 
 JSON:
