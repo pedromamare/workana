@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workana Bot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Workana Bot</h1>
+      <div class="toggle-container">
+        <label class="toggle">
+          <input type="checkbox" id="toggleEnabled">
+          <span class="slider"></span>
+        </label>
+        <span id="statusText">Desativado</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="config">Config</button>
+      <button class="tab" data-tab="pending">
+        Pendentes
+        <span class="badge" id="pendingBadge">0</span>
+      </button>
+      <button class="tab" data-tab="logs">Logs</button>
+    </nav>
+
+    <!-- Tab Contents -->
+    <main class="content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="proposalsToday">0</span>
+            <span class="stat-label">Propostas Hoje</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="approvedToday">0</span>
+            <span class="stat-label">Aprovadas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="chatsToday">0</span>
+            <span class="stat-label">Chats</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="totalProposals">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <p><strong>Modo:</strong> <span id="modeText">DRY RUN</span></p>
+          <p><strong>Limite:</strong> <span id="limitText">0/30 propostas/dia</span></p>
+        </div>
+
+        <button id="clearLocks" class="btn btn-small btn-danger" style="margin-top: 10px;">Limpar Locks (destrava)</button>
+      </section>
+
+      <!-- Configurações -->
+      <section id="config" class="tab-content">
+        <div class="config-section">
+          <h3>API OpenAI</h3>
+          <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <input type="password" id="apiKey" placeholder="sk-...">
+          </div>
+          <div class="form-group">
+            <label for="model">Modelo</label>
+            <select id="model">
+              <option value="gpt-4o-mini">GPT-4o Mini (recomendado)</option>
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h3>Perfil</h3>
+          <div class="form-group">
+            <label for="profileName">Nome</label>
+            <input type="text" id="profileName" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label for="profileSkills">Skills (separadas por vírgula)</label>
+            <input type="text" id="profileSkills" placeholder="React, Node.js, Python">
+          </div>
+          <div class="form-group">
+            <label for="profileYears">Anos de experiência</label>
+            <input type="number" id="profileYears" min="0" max="50" value="5">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rateMin">Taxa mín ($/h)</label>
+              <input type="number" id="rateMin" min="0" value="30">
+            </div>
+            <div class="form-group">
+              <label for="rateMax">Taxa máx ($/h)</label>
+              <input type="number" id="rateMax" min="0" value="80">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="portfolio">Portfolio URL</label>
+            <input type="url" id="portfolio" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="3" placeholder="Sua apresentação profissional..."></textarea>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h3>Filtros</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="minBudget">Budget mín ($)</label>
+              <input type="number" id="minBudget" min="0" value="100">
+            </div>
+            <div class="form-group">
+              <label for="maxProposals">Máx propostas</label>
+              <input type="number" id="maxProposals" min="0" value="50">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="includeKeywords">Keywords obrigatórias</label>
+            <input type="text" id="includeKeywords" placeholder="react, mobile, app">
+          </div>
+          <div class="form-group">
+            <label for="excludeKeywords">Keywords de exclusão</label>
+            <input type="text" id="excludeKeywords" placeholder="wordpress, logo">
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h3>Proposta</h3>
+          <div class="form-group">
+            <label for="pricingStrategy">Estratégia de preço</label>
+            <select id="pricingStrategy">
+              <option value="competitive">Competitivo</option>
+              <option value="premium">Premium</option>
+              <option value="budget">Budget</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="minDays">Prazo mín (dias)</label>
+              <input type="number" id="minDays" min="1" value="3">
+            </div>
+            <div class="form-group">
+              <label for="deadlineBuffer">Buffer (%)</label>
+              <input type="number" id="deadlineBuffer" min="0" max="100" value="30">
+            </div>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h3>Limites</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="maxPerHour">Máx/hora</label>
+              <input type="number" id="maxPerHour" min="1" value="10">
+            </div>
+            <div class="form-group">
+              <label for="maxPerDay">Máx/dia</label>
+              <input type="number" id="maxPerDay" min="1" value="30">
+            </div>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h3>Modo de Operação</h3>
+          <div class="form-group checkbox-group">
+            <label>
+              <input type="checkbox" id="dryRun" checked>
+              Modo DRY RUN (não envia propostas reais)
+            </label>
+          </div>
+        </div>
+
+        <button id="saveConfig" class="btn btn-primary">Salvar Configurações</button>
+      </section>
+
+      <!-- Pendentes -->
+      <section id="pending" class="tab-content">
+        <div id="pendingList" class="pending-list">
+          <p class="empty-state">Nenhuma ação pendente</p>
+        </div>
+      </section>
+
+      <!-- Logs -->
+      <section id="logs" class="tab-content">
+        <div class="logs-header">
+          <button id="refreshLogs" class="btn btn-small">Atualizar</button>
+          <button id="clearLogs" class="btn btn-small btn-danger">Limpar</button>
+        </div>
+        <div id="logsList" class="logs-list">
+          <p class="empty-state">Nenhum log registrado</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
